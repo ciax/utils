@@ -116,8 +116,8 @@ _ssh_file_perm(){ # Set ssh related file permission
 }
 _ssh_setup(){ # Setup ssh
     type ssh > /dev/null || _abort "No ssh installed"
-    [ -e $PRV ] || ssh-keygen
-    [ -e $PUB ] || ssh-keygen -y -f $PRV > $PUB
+    [ -e $PRV ] || ssh-keygen -t rsa
+    [ -e $PUB ] || ssh-keygen -t rsa -y -f $PRV > $PUB
     [ -e $LINV ] || touch $LINV
     [ -e $LATH ] || cp $PUB $LATH
     [ -e $ETC ] && cp $PUB $ETC/$USER.$HOSTNAME.pub
