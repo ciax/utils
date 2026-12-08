@@ -1,5 +1,5 @@
 #!/bin/bash
-#alias sc2
+#alias sc
 . func.sshbase
 
 _usage "[host] (srcdir) (dstdir)" $(db-list ssh)
