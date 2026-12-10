@@ -7,10 +7,10 @@ id=$1; shift
 REMOTE=("$@")
 SSHB_TOOL=ssh
 
-sshb_cmd(){
+_sshb_cmd(){
     SSHB_CMD=(ssh)
     [ -t 0 ] && SSHB_CMD+=(-t)
     SSHB_CMD+=("${SSHB_COMMON[@]}" "$1" "${REMOTE[@]}")
 }
 
-sshb_main
+_sshb_main

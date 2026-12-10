@@ -12,9 +12,9 @@ SSHB_TOOL=mux          # expect を「eofまで待つ」モードで動かす
 SSHB_MUX=1
 
 # 認証だけ済ませてマスター接続を張るコマンド
-sshb_cmd(){ SSHB_CMD=(ssh "${SSHB_COMMON[@]}" "$1" :); }
+_sshb_cmd(){ SSHB_CMD=(ssh "${SSHB_COMMON[@]}" "$1" :); }
 
-sshb_main || exit $?
+_sshb_main || exit $?
 trap 'ssh "${SSHB_COMMON[@]}" -O exit "$SSHB_DEST" 2>/dev/null' EXIT
 
 copied=0; skipped=0; failed=0
@@ -31,7 +31,7 @@ while read -r size mtime path; do
 
     # 旧クライアント(9.0未満)は遠隔パスをシェル解釈するので空白をエスケープ
     rp=$path
-    sshb_ver_ge 9.0 || rp=${path// /\\ }
+    _sshb_ver_ge 9.0 || rp=${path// /\\ }
 
     mkdir -p "$(dirname "$loc")"
     _warn "copy: $rel"
